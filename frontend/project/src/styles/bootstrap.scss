@@ -1,0 +1,34 @@
+// @import "../../node_modules/bootstrap/scss/functions";
+// @import "../../node_modules/bootstrap/scss/variables";
+
+// $custom-primary:(
+//     "primarys":#86B817
+// );
+
+// $theme-colors:map-merge($theme-colors,$custom-primary);
+
+// @import "../../node_modules/bootstrap/scss/bootstrap.scss";
+
+// Import Bootstrap SCSS functions and variables
+@import "../../node_modules/bootstrap/scss/functions";
+@import "../../node_modules/bootstrap/scss/variables";
+
+// Define your custom primary color palette
+$custom-primary: (
+    900: #236100,
+    800: #4b8200,
+    700: #609500,
+    600: #76a90d,
+    500: #85b817,
+    400: #98c244,
+    300: #abcc67,
+    200: #c3db94,
+    100: #dbe9be
+);
+
+// Merge your custom palette with Bootstrap's $theme-colors
+@each $shade, $color in $custom-primary {
+    $theme-colors: map-merge($theme-colors, ("c-#{$shade}": $color));
+  }
+// Import Bootstrap SCSS
+@import "../../node_modules/bootstrap/scss/bootstrap.scss";

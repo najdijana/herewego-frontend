@@ -1,0 +1,137 @@
+<div class="container pt-5 pb-3" style="background-color: white;">
+    <div class="text-center mb-3 pb-3">
+      <h6 class="text-primary-600 text-uppercase" style="letter-spacing: 5px;">Restaurant</h6>
+      <h1>Explore Restaurants</h1>
+    </div>
+  
+    <!-- Top section with search, sort, and toggle button -->
+    <div class="d-flex justify-content-between align-items-center" style="margin-bottom: 16px;">
+      <!-- Search and sort fields aligned to the left -->
+      <div class="d-flex">
+        <!-- Search field -->
+        <mat-form-field appearance="outline" style="width: 200px; margin-right: 16px;">
+          <mat-label>Search by name</mat-label>
+          <input
+            matInput
+            type="text"
+            [(ngModel)]="searchQuery"
+            (input)="filterRestaurants()"
+          />
+        </mat-form-field>
+  
+        <!-- Sort dropdown -->
+        <mat-form-field appearance="outline" style="width: 200px;">
+          <mat-label>Sort By</mat-label>
+          <mat-select [(ngModel)]="selectedSortOption" (selectionChange)="sortRestaurants()">
+            <mat-option *ngFor="let option of sortOptions" [value]="option.value">{{ option.viewValue }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+  
+      <button mat-button (click)="sidenav.toggle()">
+        <i class="fas fa-bars"></i> <!-- Icon for the toggle button -->
+      </button>
+    </div>
+
+      <mat-sidenav-container autosize style="overflow-x: hidden; min-height: 500px;">
+        <!-- Sidenav with push mode -->
+        <mat-sidenav
+          #sidenav
+          mode="side" 
+          position="start"
+          style="width: 300px;"
+        >
+          <!-- Content within the sidenav -->
+          <div style="padding: 16px;">
+            <!-- Form fields within the sidenav -->
+    
+            <mat-form-field appearance="outline" style="width: 100%;">
+              <mat-label>Type</mat-label>
+              <mat-select [(ngModel)]="typeFilter" (selectionChange)="filterRestaurants()">
+                  <mat-option value="">All Types</mat-option>
+                  <mat-option value="Casual">Casual</mat-option>
+                  <mat-option value="Fine Dining">Fine Dining</mat-option>
+                  <mat-option value="Buffet">Buffet</mat-option>
+                  <mat-option value="Fast">Fast</mat-option>
+                </mat-select>
+                
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" style="width: 100%;">
+                <mat-label>Meals</mat-label>
+                <mat-select [(ngModel)]="mealsFilter" (selectionChange)="filterRestaurants()">
+                    <mat-option value="">All Types</mat-option>
+                    <mat-option value="Breakfast">Breakfast</mat-option>
+                    <mat-option value="Brunch">Brunch</mat-option>
+                    <mat-option value="Lunch">Lunch</mat-option>
+                    <mat-option value="Dinner">Dinner</mat-option>
+                    <mat-option value="Drinks">Drinks</mat-option>
+                  </mat-select>
+                  
+              </mat-form-field>
+
+              
+              
+            <mat-form-field appearance="outline" style="width: 100%;">
+              <mat-label>City</mat-label>
+              <input
+                matInput
+                type="string"
+                [(ngModel)]="locationFilter"
+                (input)="filterRestaurants()"
+                placeholder="Enter the city"
+                min="0"
+              />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" style="width: 100%;">
+                <mat-label>Cuisine</mat-label>
+                <input
+                  matInput
+                  type="string"
+                  [(ngModel)]="cuisineFilter"
+                  (input)="filterRestaurants()"
+                  placeholder="Enter the cuisine"
+                  min="0"
+                />
+              </mat-form-field>
+          </div>
+        </mat-sidenav>
+   
+<mat-sidenav-content style="background-color: white; overflow-x: hidden; z-index: 3; min-height: 900px; ">   
+    <div class="row" >
+        <div class="col-lg-4 col-md-6 mb-4" *ngFor="let restaurant of pagedRestaurants">
+            <div class="package-item bg-white mb-2">
+                <div class="overflow-hidden">
+                    <img class="img-fluid image" [src]="restaurant.Image" alt="{{ restaurant.Name }}" style="height: 400px;">
+                </div>
+                <div class="p-4">
+                    <div class="d-flex justify-content-between mb-3">
+                        <small><i class="fa fa-map-marker-alt text-primary-600 mr-2"></i> {{ restaurant.City }}</small>
+                        <small><i class="fa fa-utensils text-primary-600 mr-2"></i> {{ restaurant.Meals.join(', ') }}</small>
+                        <small><i class="fa fa-concierge-bell text-primary-600 mr-2"></i> {{ restaurant.Type }}</small>
+                    </div>
+                    <a [href]="restaurant.Link" target="_blank" class="hover:text-primary-600 h5 text-decoration-none">{{ restaurant.Name }}</a>
+                    <small style="float:right"> <i class="fa fa-star text-primary-600 mr-2" ></i> {{ restaurant.Cuisine.join(', ') }}</small>
+
+                    <div class="border-top mt-4 pt-4">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="m-0"><i class="fa fa-location-arrow text-primary-600 mr-2"></i> {{ restaurant.District }}</h6>
+                            <h5 class="m-0">${{ restaurant.Price_range }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<mat-paginator [length]="allRestaurants.length"
+[pageSize]="pageSize"
+ 
+(page)="onPageChange($event)"
+aria-label="Select page">
+</mat-paginator>
+</mat-sidenav-content>
+</mat-sidenav-container>
+          

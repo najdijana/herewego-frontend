@@ -1,0 +1,197 @@
+    <!-- Navbar & Hero Start -->
+    <div class="container-fluid position-relative p-0 mb-5">
+        <nav [ngClass]="{'sticky': scrolled}" class="text-primary-950 navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0  shadow-2xl bg-white">
+            <a routerLink="/" class="navbar-brand p-0">
+                <!-- <h1 class="text-primary m-0"><i class="fa fa-map-marker-alt me-3"></i>Tourist</h1> -->
+                <img src="../../../../assets/img/logoNav.png" alt="Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                <div class="navbar-nav ml-auto py-0">
+                    <a routerLink="/" class="nav-item nav-link" [ngClass]="{'text-primary-500 font-bold': isActive('/home'), 'text-gray-700': !isActive('/home')}">Home</a>
+                    <a routerLink="/packages" class="nav-item nav-link" [ngClass]="{'text-primary-500 font-bold': isActive('/packages'), 'text-gray-700': !isActive('/packages')}">Packages</a>
+                    <a routerLink="/destinations" class="nav-item nav-link" [ngClass]="{'text-primary-500 font-bold': isActive('/destinations'), 'text-gray-700': !isActive('/destinations')}">Destination</a>
+                    <a routerLink="/activities" class="nav-item nav-link" [ngClass]="{'text-primary-500 font-bold': isActive('/activities'), 'text-gray-700': !isActive('/activities')}">Activities</a>                 
+                    <a routerLink="/contact-us" class="nav-item nav-link" [ngClass]="{'text-primary-500 font-bold': isActive('/contact-us'), 'text-gray-700': !isActive('/contact-us')}">Contact us</a>
+                    <div [matMenuTriggerFor]="pagesMenu" class="flex items-center nav-item nav-link">
+                      <span>More</span>
+                      <mat-icon class="icon-size-7 text-primary-500 hover:text-primary-600">expand_more</mat-icon>
+                    </div>
+                </div>
+                <ng-container *ngIf="this.auth?.authUser && this.auth?.authUser?.emailVerified; else login">
+                    <div [matMenuTriggerFor]="userMenu" class="cursor-pointer">
+                        <mat-icon class="icon-size-8 text-primary-500 hover:text-primary-600">account_circle</mat-icon>
+                        <!-- <mat-icon *ngIf="!this.user?.profilePicture"  class="icon-size-8 text-primary-500 hover:text-primary-600">account_circle</mat-icon>
+                        <mat-icon *ngIf="this.user?.profilePicture"  class="icon-size-8"><img [src]="this.user?.profilePicture" alt="Profile Image" class="rounded-full"></mat-icon> -->
+                    <mat-icon class="icon-size-7 text-primary-500 hover:text-primary-600">expand_more</mat-icon>
+                </div>
+                </ng-container>
+                <ng-template #login>
+                    <button 
+                    (click)="signIn()"
+                    [color]="'primary'"
+                    mat-flat-button
+                    class="text-white hover:bg-primary-600">Register</button>
+                </ng-template>
+               
+            </div>
+        </nav>
+
+        <mat-menu #pagesMenu="matMenu"  xPosition="after">
+            <button class="hover:bg-primary-300" mat-menu-item routerLink="restaurants">
+                Restaurants
+            </button>
+            <button class="hover:bg-primary-300" mat-menu-item routerLink="accommodations">
+                Accommodations
+            </button>
+            <button class="hover:bg-primary-300" mat-menu-item routerLink="transportation">
+                Transportation
+            </button>
+            <button class="hover:bg-primary-300" mat-menu-item routerLink="guider">
+                Travel Guiders
+            </button>
+            <button class="hover:bg-primary-300" mat-menu-item routerLink="aboutus">
+                About Us
+            </button>
+        </mat-menu>
+
+          <mat-menu #userMenu="matMenu"  xPosition="after">
+            <ng-container *ngIf="this.user?.role!=='ADMIN'">
+            <button mat-menu-item [routerLink]="'/user-profile/' +this.auth?.authUser?.uid">
+                <mat-icon>account_circle</mat-icon>
+                Profile
+            </button>
+            </ng-container>
+            <ng-container *ngIf="this.user?.role==='ADMIN'">
+                <button mat-menu-item routerLink="/admin-dashboard">
+                    <mat-icon>dashboard</mat-icon>
+                    Dashboard
+                </button>
+            </ng-container>
+          
+            <button mat-menu-item (click)="logout()">
+              <mat-icon>logout</mat-icon>
+              Logout
+            </button>
+          </mat-menu>
+
+        <div class="container-fluid bg-primary py-5 mb-5 hero-header" *ngIf="shouldDisplayHeroHeader()">
+            <div class="container py-5">
+                <div class="row justify-content-center py-5">
+                    <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                        <h1 class="display-3 font-extrabold text-white mb-3 animated slideInDown">Enjoy Your Vacation With Us</h1> 
+                         <div class="position-relative w-75 mx-auto animated slideInDown">
+                            <button [color]="'primary'"
+                            mat-flat-button  routerLink="/packages"  type="button" class="text-white hover:bg-primary-600 py-2 px-4 me-2" style="margin-top: 7px;"><span class="text-lg">Explore Now</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="shouldDisplayPackagesHeader()" class="container-fluid bg-primary py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row justify-content-center py-5">
+                    <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                        <h1 class="display-3 text-white animated slideInDown">Packages</h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-center">
+                                <li class="breadcrumb-item"><a class="no-underline text-primary-500" routerLink="home">Home</a></li>
+                                <li class="breadcrumb-item text-primary-500" aria-current="page"><mat-icon>keyboard_arrow_right</mat-icon></li>
+                                <li class="breadcrumb-item text-white active" aria-current="page">Packages</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="shouldDisplayActivitiesHeader()" class="container-fluid bg-primary py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row justify-content-center py-5">
+                    <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                        <h1 class="display-3 text-white animated slideInDown">Activities</h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-center">
+                                <li class="breadcrumb-item"><a class="no-underline text-primary-500" routerLink="home">Home</a></li>
+                                <li class="breadcrumb-item text-primary-500" aria-current="page"><mat-icon>keyboard_arrow_right</mat-icon></li>
+                                <li class="breadcrumb-item text-white active" aria-current="page">Activities</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="shouldDisplayRestoHeader()" class="container-fluid bg-primary py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row justify-content-center py-5">
+                    <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                        <h1 class="display-3 text-white animated slideInDown">Restaurants</h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-center">
+                                <li class="breadcrumb-item"><a class="no-underline text-primary-500" routerLink="home">Home</a></li>
+                                <li class="breadcrumb-item text-primary-500" aria-current="page"><mat-icon>keyboard_arrow_right</mat-icon></li>
+                                <li class="breadcrumb-item text-white active" aria-current="page">Restaurants</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="shouldDisplayAccomodationsHeader()" class="container-fluid bg-primary py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row justify-content-center py-5">
+                    <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                        <h1 class="display-3 text-white animated slideInDown">Accommodations</h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-center">
+                                <li class="breadcrumb-item"><a class="no-underline text-primary-500" routerLink="home">Home</a></li>
+                                <li class="breadcrumb-item text-primary-500" aria-current="page"><mat-icon>keyboard_arrow_right</mat-icon></li>
+                                <li class="breadcrumb-item text-white active" aria-current="page">Accommodations</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div *ngIf="shouldDisplayTranspHeader()" class="container-fluid bg-primary py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row justify-content-center py-5">
+                    <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                        <h1 class="display-3 text-white animated slideInDown">Transportation</h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-center">
+                                <li class="breadcrumb-item"><a class="no-underline text-primary-500" routerLink="home">Home</a></li>
+                                <li class="breadcrumb-item text-primary-500" aria-current="page"><mat-icon>keyboard_arrow_right</mat-icon></li>
+                                <li class="breadcrumb-item text-white active" aria-current="page">Transportation</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div *ngIf="shouldDisplayDest()" class="container-fluid bg-primary py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row justify-content-center py-5">
+                    <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                        <h1 class="display-3 text-white animated slideInDown">Top Destinations Lebanon</h1>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb justify-content-center">
+                                <li class="breadcrumb-item"><a class="no-underline text-primary-500" routerLink="home">Home</a></li>
+                                <li class="breadcrumb-item text-primary-500" aria-current="page"><mat-icon>keyboard_arrow_right</mat-icon></li>
+                                <li class="breadcrumb-item text-white active" aria-current="page">Top Destinations</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <!-- Navbar & Hero End -->

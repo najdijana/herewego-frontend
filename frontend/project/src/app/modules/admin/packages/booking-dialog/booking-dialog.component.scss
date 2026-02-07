@@ -1,0 +1,42 @@
+/* appDownloadDialog.component.scss */
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+    margin-left: 25px;
+}
+
+.dialog-content {
+    padding: 16px;
+    text-align: center;
+}
+
+.qr-codes {
+    display: flex;
+    justify-content: space-around;
+}
+
+img {
+    width: 120px;
+    height: 120px;
+}
+
+/* appDownloadDialog.component.scss */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+a {
+    color: #1e88e5; /* Adjust to the color you want */
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,23 @@
+/* package-cards.component.scss */
+
+.position-relative {
+    position: relative;
+}
+
+.position-absolute {
+    position: absolute;
+}
+
+.view-more {
+    top: 100px; /* Adjust the value to place it higher or lower as needed */
+    right: 0;
+    margin: 10px; /* Add spacing to avoid overlap */
+    color: green;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.view-more:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,186 @@
+
+<div *ngIf="this.uploadLogo" class="w-full mb-4">
+  <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+</div>
+<!-- profile-settings.component.html -->
+<form  #userNgForm="ngForm"
+[formGroup]="userForm">
+<div class="max-w-lg mx-auto my-auto mt-4 px-4">
+  <h2 class="text-l font-bold mb-4 text-center">Profile Settings</h2>
+
+  <!-- Section 1: Profile Information -->
+  <section class="mb-6 text-center">
+    <h2 class="text-xl font-semibold mb-4">Profile Information</h2>
+
+    <!-- Profile Image and Edit Icon -->
+    <div class="relative flex flex-col md:flex-row items-center justify-center mb-2">
+      <img [src]="user?.profilePicture ?? 'assets/img/avatar.jpg'" alt="Profile Image" class="w-32 h-32 rounded-full">
+      <button mat-mini-fab (click)="upload.click()" class="absolute ml-14 bg-gray-500 bottom-0 text-white p-2 rounded-full">
+          <mat-icon>camera_enhance</mat-icon>
+      </button>
+      
+      <input #upload type="file" hidden (change)="uploadImage($event, user)" accept="image/png, image/jpeg, image/jpg">
+      
+      <!-- <mat-progress-spinner *ngIf="uploadLogo" [diameter]="24" [mode]="'indeterminate'" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></mat-progress-spinner> -->
+  </div>
+  
+  <button (click)="delete()" mat-flat-button color="warn" class="mb-3 text-white px-4 py-2 rounded">
+    <span *ngIf="!this.deleting" class="flex items-center ml-1 whitespace-nowrap">
+      <mat-icon
+      [svgIcon]="'heroicons_solid:trash'"
+      class="icon-size-5"></mat-icon> <span class="ml-1">Remove Logo</span>
+  </span>
+              <mat-progress-spinner
+                  *ngIf="this.deleting"
+                  [diameter]="24"
+                  [mode]="'indeterminate'"></mat-progress-spinner>
+  </button>
+
+  <!-- Radio Button Group (Tourist/Guider) -->
+  <div class="flex justify-center items-center">
+    <mat-label class="font-medium">Are you a Tourist or Guider?</mat-label>
+    <mat-radio-group [formControlName]="'role'" aria-label="Select an option" class="ml-2">
+      <mat-radio-button class="custom-radio-button" value="TOURIST">Tourist</mat-radio-button>
+      <mat-radio-button class="custom-radio-button" value="GUIDER">Guider</mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+</section>
+</div>
+
+<div class="max-w-l mx-auto my-auto mt-8 px-32 ">
+  <section class="mb-12">
+      <h2 class="text-xl font-semibold mb-4">User Information</h2>
+      <!-- Name, Family Name, Username -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+
+
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Name</mat-label>
+          <input [formControlName]="'firstName'" matInput placeholder="Name">
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Family Name</mat-label>
+          <input [formControlName]="'lastName'" matInput placeholder="Family Name">
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Username</mat-label>
+          <input [formControlName]="'displayName'" matInput placeholder="Username">
+        </mat-form-field>
+      </div>
+  </section>
+   
+  
+    <!-- Section 2: Contact Information -->
+    <section>
+      <h2 class="text-xl font-semibold mb-4">Contact Information</h2>
+  
+      <!-- Email (disabled), Phone, Nationality (select), Address -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <mat-form-field  appearance="fill" class="w-full">
+          <mat-label>Email</mat-label>
+          <input [formControlName]="'email'" matInput placeholder="Email" >
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Phone</mat-label>
+          <input [formControlName]="'phone'"  matInput placeholder="Phone">
+        </mat-form-field>
+        <ng-container formGroupName="address">
+          <mat-form-field appearance="fill" class="w-full">
+            <mat-label>Country</mat-label>
+            <input [formControlName]="'country'"  matInput placeholder="Lebanon" >
+          </mat-form-field>
+          <mat-form-field appearance="fill" class="w-full">
+            <mat-label>City</mat-label>
+            <input [formControlName]="'city'"  matInput placeholder="Beirut">
+          </mat-form-field>
+      </ng-container>
+      </div>
+    </section>
+  
+    <!-- Section 3: Change Password -->
+    <!-- <section class="mb-12">
+      <h2 class="text-xl font-semibold mb-4">Change Password</h2>
+  
+       Current Password, New Password, Submit Button 
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>Current Password</mat-label>
+          <input matInput type="password" placeholder="Current Password">
+        </mat-form-field>
+        <mat-form-field appearance="fill" class="w-full">
+          <mat-label>New Password</mat-label>
+          <input matInput type="password" placeholder="New Password">
+        </mat-form-field>
+      </div>
+      <button mat-flat-button color="primary" class="text-primary-500 hover:text-primary-600 text-white px-4 py-2 rounded">
+        Submit
+      </button>
+    </section> -->
+  
+    <!-- Section 4: Upload Documents -->
+    <section @zoomIn @zoomOut class="mt-12" *ngIf="userForm.get('role').value===this.roleTypeOptions.GUIDER">
+
+      <fuse-alert
+      class="mb-3"
+      [appearance]="'outline'"
+        [dismissed]="false"
+        [dismissible]="true"
+        [type]="'primary'">
+        <mat-icon [svgIcon]="'mat_outline:info'"
+                  class="icon-size-6"
+                  fuseAlertIcon>
+        </mat-icon>
+        Please ensure that you upload a valid certificate to proceed. As your trusted and certified guide, we require accurate documentation to facilitate your progress.
+      </fuse-alert>
+
+      <!-- <fuse-alert *ngIf="this.letterFormGroup.get('property.h_id')?.invalid"
+        @zoomIn @zoomOut
+        [type]="'error'">
+          <span fuseAlertTitle>Fehler</span>
+          Keine Immobilie ausgewählt. Bitte gehen Sie zurück und wählen Sie eine Immobilie
+          aus, um fortzufahren.
+      </fuse-alert> -->
+
+      <h2 class="text-xl font-semibold mb-4">Upload Certificate</h2>
+  
+      <!-- File Upload Input and Submit Button -->
+      <div class="flex items-center space-x-4">
+        <input #fileInput type="file" (change)="onFileSelected($event)" hidden>
+        <button (click)="fileInput.click()" color="primary" mat-button class="mat-elevation-z0 text-primary-500">
+          <mat-icon
+      class="icon-size-10">cloud_upload</mat-icon>
+        </button>
+        <span *ngIf="userForm.get('guiderCertificateName').value; else noFileChosen">
+          {{ userForm.get('guiderCertificateName').value }}
+      </span>
+      <ng-template #noFileChosen>No file chosen</ng-template>
+      <button (click)="onUpload()" mat-flat-button color="primary" class="text-white px-4 py-2 rounded">
+          Submit
+      </button>
+      <button (click)="removeCertificate()" mat-flat-button color="warn" class="text-white px-4 py-2 rounded">
+        <span *ngIf="!this.deletingCertificate" class="flex items-center ml-1 whitespace-nowrap">
+          <mat-icon
+          [svgIcon]="'heroicons_solid:trash'"
+          class="icon-size-5"></mat-icon> <span class="ml-1">Remove</span>
+      </span>
+                  <mat-progress-spinner
+                      *ngIf="this.deletingCertificate"
+                      [diameter]="24"
+                      [mode]="'indeterminate'"></mat-progress-spinner>
+      </button>
+      </div>
+    </section>
+    
+    <button (click)="saveUser()" mat-flat-button color="primary" class="mt-12 text-white px-4 py-2 rounded">
+      <span *ngIf="!this.updating">
+        Save
+    </span>
+                <mat-progress-spinner
+                    *ngIf="this.updating"
+                    [diameter]="24"
+                    [mode]="'indeterminate'"></mat-progress-spinner>
+    </button>
+
+  </div>
+</form>

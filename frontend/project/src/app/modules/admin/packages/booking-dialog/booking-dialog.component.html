@@ -1,0 +1,37 @@
+<!-- appDownloadDialog.component.html -->
+<div class="absolute top-0 right-0 pt-4 pr-4" style="margin-top: -10px;">
+    <button mat-icon-button (click)="closeDialog()">
+        <mat-icon>close</mat-icon>
+    </button>
+</div>
+
+<div class="dialog-header mt-4">
+    <h3 class="text-primary-500">Download Our Mobile App</h3>
+</div>
+<div class="dialog-content mb-3">
+    <p>Scan the QR code to download our app:</p>
+    <div class="qr-codes">
+        <div>
+            <h3>iOS</h3>
+            <img src="../../../../../assets/img/ios.png" class="w-32 h-32" alt="iOS QR Code">
+        </div>
+        <div>
+            <h3>Android</h3>
+            <img src="../../../../../assets/img/android.png" class="w-32 h-32" alt="Android QR Code">
+        </div>
+    </div>
+
+    <p class="mt-6">Or follow the link below:</p>
+    <ul>
+        <li>
+            <a class="text-primary-500" href="https://apps.apple.com/lb/app/tripadvisor-plan-book-trips/id284876795" target="_blank" rel="noopener noreferrer">
+                iOS: HereWeGO App
+            </a>
+        </li>
+        <li>
+            <a class="text-primary-500" href="https://play.google.com/store/apps/details?id=com.tripadvisor.tripadvisor&pcampaignid=web_share" target="_blank" rel="noopener noreferrer">
+                Android: HereWeGO App
+            </a>
+        </li>
+    </ul>
+</div>

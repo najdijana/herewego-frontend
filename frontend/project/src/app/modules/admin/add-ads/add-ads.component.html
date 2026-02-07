@@ -1,0 +1,172 @@
+<div class="container pt-5 pb-3" style="background-color: white;">
+    <div class="text-center mb-3 pb-3">
+        <h6 class="text-green-600 text-uppercase" style="letter-spacing: 5px;">Ads</h6>
+        <h1>Add your Ad</h1>
+    </div>
+
+    <form [formGroup]="adForm" class="flex flex-col gap-4">
+        <ng-template matStepLabel>Add Advertisement</ng-template>
+        <!-- Common fields for all categories -->
+        <div class="flex mb-2 justify-between">
+            <mat-form-field appearance="fill" class="w-2/5" style="margin-right: 20px;">
+                <mat-label>Category</mat-label>
+                <mat-select #select="matSelect" formControlName="category"
+                    (selectionChange)="onCategorySelected($event)"><mat-option *ngFor="let category of categories"
+                        [value]="category.value">
+                        {{ category.viewValue }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="w-2/5">
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="Name" required class="w-full">
+            </mat-form-field>
+        </div>
+
+        <div class="flex mb-2 justify-between">
+            <mat-form-field appearance="fill" class="w-2/5" style="margin-right: 20px;">
+                <mat-label>City</mat-label>
+                <input matInput formControlName="City" required>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="w-2/5">
+                <mat-label>District</mat-label>
+                <input matInput formControlName="District" required>
+            </mat-form-field>
+        </div>
+
+        <div class="flex mb-2 justify-between">
+            <mat-form-field appearance="fill" class="w-2/5" style="margin-right: 20px;">
+                <mat-label>Link</mat-label>
+                <input matInput formControlName="Link" required>
+            </mat-form-field>
+
+            <!-- File input adjusted to align with the layout -->
+            <div class="w-2/5 flex items-center">
+                <input type="file" class="w-full mt-3 mb-2" (change)="onFileSelected($event)" required
+                    accept="image/png, image/jpeg">
+            </div>
+
+
+        </div>
+
+        <!-- Dynamic fields based on the selected category -->
+        <div *ngIf="adForm.get('category').value === 'accommodation'">
+            <form [formGroup]="accommodationForm">
+                <mat-form-field appearance="fill" class="w-full" style="margin-right: 20px;">
+                    <mat-label>Price</mat-label>
+                    <input matInput type="number" formControlName="Price" required min="0">
+                </mat-form-field>
+                <mat-form-field appearance="fill" class="w-full" style="margin-right: 20px;">
+                    <mat-label>Number of Guests</mat-label>
+                    <input matInput type="number" formControlName="Nb_guests" required min="1">
+                </mat-form-field>
+                <mat-form-field appearance="fill" class="w-full" style="margin-right: 20px;">
+                    <mat-label>Number of Rooms</mat-label>
+                    <input matInput type="number" formControlName="Nb_bedrooms" required min="1">
+                </mat-form-field>
+                <div class="flex flex-col gap-2" style="margin-right: 20px;">
+                    <mat-slide-toggle color="primary" formControlName="Parking">Free Parking</mat-slide-toggle>
+                    <mat-slide-toggle  color="primary" formControlName="Wifi">Free Wifi</mat-slide-toggle>
+                    <mat-slide-toggle  color="primary" formControlName="Pets">Pets Allowed</mat-slide-toggle>
+                </div>
+            </form>
+        </div>
+
+
+        <!-- Activities fields -->
+        <div *ngIf="adForm.get('category').value === 'activities'">
+            <form [formGroup]="activitiesForm">
+                <mat-form-field appearance="fill" class="w-full" style="margin-right: 20px;">
+                    <mat-label>Type</mat-label>
+                    <mat-select formControlName="Type">
+                        <mat-option value="class">Class</mat-option>
+                        <mat-option value="workshop">Workshop</mat-option>
+                        <mat-option value="sports">Sports</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="fill" class="w-full" style="margin-right: 20px;">
+                    <mat-label>Session Duration</mat-label>
+                    <input matInput formControlName="Session_Duration" required>
+                </mat-form-field>
+                <mat-form-field appearance="fill" class="w-full" style="margin-right: 20px;">
+                    <mat-label>Price</mat-label>
+                    <input matInput type="number" formControlName="Price" required min="0">
+                </mat-form-field>
+            </form>
+        </div>
+
+        <!-- Restaurant fields -->
+       
+        <div *ngIf="adForm.get('category').value === 'restaurants'">
+            <form [formGroup]="restaurantsForm">
+                <div class="flex flex-col gap-2">
+        
+                    <mat-form-field class="w-full">
+                        <mat-label>Type</mat-label>
+                        <mat-select formControlName="Type">
+                            <mat-option value="casual dining">Casual Dining</mat-option>
+                            <mat-option value="fast casual">Fast Casual</mat-option>
+                            <mat-option value="fine dining">Fine Dining</mat-option>
+                            <mat-option value="fast food">Fast Food</mat-option>
+                            <mat-option value="buffet">Buffet</mat-option>
+                            <mat-option value="pizzeria">Pizzeria</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+        
+                    <mat-label>Meals</mat-label>
+                    <div formArrayName="Meals" class="flex flex-col gap-2">
+                        <div *ngFor="let meal of availableMeals; let i = index">
+                            <mat-checkbox  color="primary" [formControlName]="i">{{ meal }}</mat-checkbox>
+                        </div>
+                    </div>
+        
+                    <mat-label>Select Cuisines</mat-label>
+                    <mat-chip-listbox aria-label="Cuisine selection" class="w-full" multiple>
+                        <mat-chip-option *ngFor="let cuisine of availableCuisines" [value]="cuisine" (click)="toggleCuisine(cuisine)">
+                            {{ cuisine }}
+                        </mat-chip-option>
+                    </mat-chip-listbox>
+        
+                    <mat-form-field class="w-full">
+                        <mat-label>Price Range</mat-label>
+                        <mat-select formControlName="Price_range">
+                            <mat-option value="$">$</mat-option>
+                            <mat-option value="$$">$$</mat-option>
+                            <mat-option value="$$$">$$$</mat-option>
+                            <mat-option value="$$$$">$$$$</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </form>
+        </div>
+        
+
+        <!-- Transportation fields -->
+        <div *ngIf="adForm.get('category').value === 'transportation'">
+            <form [formGroup]="transportationForm">
+                <mat-form-field appearance="fill" class="w-full" style="margin-right: 20px;">
+                    <mat-label>Price Range</mat-label>
+                    <mat-select formControlName="Price">
+                        <mat-option value="$">$</mat-option>
+                        <mat-option value="$$">$$</mat-option>
+                        <mat-option value="$$$">$$$</mat-option>
+                        <mat-option value="$$$$">$$$$</mat-option>
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="fill" class="w-full" style="margin-right: 20px;">
+                    <mat-label>Contact</mat-label>
+                    <input matInput formControlName="Contact" required>
+                </mat-form-field>
+                <mat-slide-toggle  color="primary" formControlName="Public">Public Driver</mat-slide-toggle>
+            </form>
+        </div>
+
+        <!-- Action buttons with appropriate spacing -->
+        <div class="flex justify-between mt-4">
+            <button mat-flat-button type="submit" (click)="submitAd()" [disabled]="!adForm.valid">Submit Ad</button>
+        </div>
+
+    </form>
+</div>

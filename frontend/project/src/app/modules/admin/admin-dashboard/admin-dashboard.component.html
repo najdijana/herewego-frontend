@@ -1,0 +1,29 @@
+<div class="container pt-5 pb-3" style="background-color: white; max-width: 500px; margin: auto;"> <!-- Reduced max-width to shrink column width -->
+    <div class="text-center mb-3 pb-3">
+        <h6 class="text-green-600 text-uppercase" style="letter-spacing: 5px;">Dashboard</h6>
+        <h1>Admin Dashboard</h1>
+    </div>
+
+    <!-- mat-grid-list adjusted for smaller overall width -->
+    <mat-grid-list cols="2" rowHeight="250px" gutterSize="0px"> <!-- Zero gutter size to reduce space between tiles -->
+        <!-- Tile 1: Pending Ads -->
+        <mat-grid-tile class="flex justify-center items-center" style="padding: 0; overflow: hidden;"> <!-- Additional styling to center and clip content -->
+            <img  [routerLink]="['/pending-ads']" src="../../../../assets/img/pendingads.webp" alt="Pending Ads" style="width: 100%; height: auto;">
+        </mat-grid-tile>
+
+        <!-- Tile 2: Add Ads -->
+        <mat-grid-tile class="flex justify-center items-center" style="padding: 0; overflow: hidden;">
+            <img [routerLink]="['/add-ads']" src="../../../../assets/img/addad.webp" alt="Add Ads" style="width: 100%; height: auto;">
+        </mat-grid-tile>
+
+        <!-- Tile 3: Add Destinations -->
+        <mat-grid-tile class="flex justify-center items-center" style="padding: 0; overflow: hidden;">
+            <img [routerLink]="['/add-top-destination']" src="../../../../assets/img/adddest.webp" alt="Add Destinations" style="width: 100%; height: auto;">
+        </mat-grid-tile>
+
+        <!-- Tile 4: Add Packages -->
+        <mat-grid-tile class="flex justify-center items-center" style="padding: 0; overflow: hidden;">
+            <img [routerLink]="['/add-packages']" src="../../../../assets/img/addpackage.webp" alt="Add Packages" style="width: 100%; height: auto;">
+        </mat-grid-tile>
+    </mat-grid-list>
+</div>

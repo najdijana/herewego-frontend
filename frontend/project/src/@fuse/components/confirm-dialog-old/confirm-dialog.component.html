@@ -1,0 +1,6 @@
+<h1 matDialogTitle>{{title}}</h1>
+<div mat-dialog-content>{{confirmMessage}}</div>
+<div class="pt-4" mat-dialog-actions>
+	<button (click)="dialogRef.close(data || true)" class="mr-16" color="primary" mat-raised-button>Bestätigen</button>
+	<button (click)="dialogRef.close(false)" mat-button>Abbrechen</button>
+</div>

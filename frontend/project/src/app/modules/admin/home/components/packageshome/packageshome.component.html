@@ -1,0 +1,40 @@
+<!-- Updated Packages Component HTML -->
+<div class="container pt-5 pb-3 position-relative">
+  <!-- "View More" Link on Top Right -->
+  <a routerLink="/packages" class="view-more position-absolute">View More >></a>
+
+  <div class="text-center mb-3 pb-3">
+      <h6 class="text-primary-600 text-uppercase" style="letter-spacing: 5px;">Packages</h6>
+      <h1>Perfect Tour Packages</h1>
+  </div>
+
+  <!-- Card Grid -->
+  <div class="row">
+      <div class="col-lg-4 col-md-6 mb-4" *ngFor="let package of packages$ | async">
+          <div class="package-item bg-white mb-2">
+              <!-- Card Content -->
+              <div class="overflow-hidden">
+                  <img class="img-fluid image" [src]="package.image" alt="">
+              </div>
+              <div class="p-4">
+                  <div class="d-flex justify-content-between mb-3">
+                      <small class="m-0"><i class="fa fa-map-marker-alt text-primary-600 mr-2"></i>{{ package.place }}</small>
+                      <small class="m-0"><i class="fa fa-calendar-alt text-primary-600 mr-2"></i>{{ package.days }} days</small>
+                      <small class="m-0"><i class="fa fa-user text-primary-600 mr-2"></i>{{ package.persons }} Person</small>
+                  </div>
+                  <a (click)="(package.packageName)" class="h5 text-decoration-none hover:text-primary-600">{{ package.packageName }}</a>
+                  <div class="border-top mt-4 pt-4">
+                      <div class="d-flex justify-content-between">
+                          <h6 class="m-0"><i class="fa fa-star text-primary-600 mr-2"></i>{{ package.review }} </h6>
+                          <h5 class="m-0">${{ package.budget }}</h5>
+                      </div>
+                  </div>
+                  <div class="d-flex justify-content-center mt-3">
+                      <a [routerLink]="'/packages/' + package?.id + '/details'"  class="btn btn-sm bg-primary-500 text-white hover:bg-primary-600 px-3 border-end" style="border-radius: 30px 0 0 30px;">Read More</a>
+                      <a (click)=" booking()" class="btn btn-sm bg-primary-500 text-white hover:bg-primary-600 px-3" style="border-radius: 0 30px 30px 0;">Book Now</a>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>

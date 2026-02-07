@@ -1,0 +1,20 @@
+
+// Include the functions needed to create a theme
+@use '@angular/material' as mat;
+@use '@angular/material/theming' as theming;
+
+// Define your custom palette
+$custom-primary: mat.define-palette(mat.$light-green-palette);
+$custom-accent: mat.define-palette(mat.$pink-palette);
+$custom-warn: mat.define-palette(mat.$red-palette);
+$custom-theme: mat.define-light-theme((
+  color: (
+    primary: $custom-primary,
+    accent: $custom-accent,
+    warn: $custom-warn,
+  )
+));
+
+// Include all the core and theme styles for the components in the app
+@include mat.core();
+@include theming.all-component-themes($custom-theme);

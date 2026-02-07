@@ -1,0 +1,135 @@
+<div class="container pt-5 pb-3" style="background-color: white;">
+    <div class="text-center mb-3 pb-3">
+      <h6 class="text-green-600 text-uppercase" style="letter-spacing: 5px;">Packages</h6>
+      <h1>Add your Package</h1>
+    </div>
+    <form [formGroup]="packageForm" (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+      <mat-form-field>
+        <mat-label>Package Name</mat-label>
+        <input matInput formControlName="packageName" type="text">
+      </mat-form-field>
+
+  
+      <mat-form-field>
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="categorie">
+          <mat-option value="couple">Couple</mat-option>
+          <mat-option value="friends">Friends</mat-option>
+          <mat-option value="family">Family</mat-option>
+        </mat-select>
+      </mat-form-field>
+  
+      <mat-form-field>
+        <mat-label>Budget</mat-label>
+        <input matInput formControlName="budget" type="number" min="0">
+      </mat-form-field>
+  
+      <mat-form-field>
+        <mat-label>Number of Days</mat-label>
+        <input matInput formControlName="days" type="number" min="1">
+      </mat-form-field>
+  
+      <mat-form-field>
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description"></textarea>
+      </mat-form-field>
+  
+      <mat-form-field>
+        <mat-label>Start Date</mat-label>
+        <input matInput formControlName="startDate" type="date">
+      </mat-form-field>
+  
+      <div formGroupName="city" class="space-x-3">
+        <mat-form-field>
+          <mat-label>City Name</mat-label>
+          <input matInput formControlName="name" type="text">
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Longitude</mat-label>
+          <input matInput formControlName="longitude" type="number">
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Latitude</mat-label>
+          <input matInput formControlName="latitude" type="number">
+        </mat-form-field>
+      </div>
+  
+      <div formArrayName="plan">
+        <div *ngFor="let plan of plans.controls; let i=index" [formGroupName]="i" class="space-x-3">
+          <mat-form-field>
+            <mat-label>Day</mat-label>
+            <input matInput formControlName="day" type="number" min="1">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title" type="text">
+          </mat-form-field>
+  
+          <div formArrayName="todo">
+            <div *ngFor="let todo of getTodos(i).controls; let j=index" [formGroupName]="j" class="space-x-3">
+              <mat-form-field>
+                <mat-label>Description</mat-label>
+                <input matInput formControlName="description" type="text">
+              </mat-form-field>
+              <mat-form-field>
+                <mat-label>Longitude</mat-label>
+                <input matInput formControlName="longitude" type="number">
+              </mat-form-field>
+              <mat-form-field>
+                <mat-label>Latitude</mat-label>
+                <input matInput formControlName="latitude" type="number">
+              </mat-form-field>
+              <button mat-flat-button class="mb-3" color="warn" type="button" (click)="removeTodoFromPlan(i, j)">Remove Todo</button>
+            </div>
+            <button mat-flat-button class="mb-3"  color="primary" type="button" (click)="addTodoToPlan(i)">Add Todo</button>
+          </div>
+          <button mat-flat-button class="mb-3" color="warn" type="button" (click)="removePlan(i)">Remove Plan</button>
+        </div>
+        <button mat-flat-button class="mb-3" type="button"  color="primary" (click)="addPlan()" [disabled]="plans.length >= packageForm.get('days').value">Add Plan</button>
+      </div>
+  
+      <mat-label class="font-bold">Add Front Image</mat-label>
+      <input type="file" (change)="onFileSelected($event)">
+  
+      <div formArrayName="exclusions" class="space-x-3">
+        <button mat-flat-button class="mb-3" color="primary"type="button" (click)="addExclusion()"><i class="fas fa-add"></i>Add Exclusion</button>
+        <div *ngFor="let exclusion of exclusions.controls; let i = index" [formGroupName]="i">
+          <mat-form-field style="margin-right: 20px;">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label style="width: 350px;">Details</mat-label>
+            <textarea matInput formControlName="details"></textarea>
+          </mat-form-field>
+          <button mat-flat-button class="mb-3 ml-5" color="warn" type="button" (click)="exclusions.removeAt(i)">Remove</button>
+        </div>
+      </div>
+  
+      <div formArrayName="inclusions" class="space-x-3">
+        <button  mat-flat-button class="mb-3" color="primary"type="button" (click)="addInclusion()"><i class="fas fa-add"></i>Add Inclusion</button>
+        <div *ngFor="let inclusion of inclusions.controls; let i = index" [formGroupName]="i">
+          <mat-form-field style="margin-right: 20px;">
+            <mat-label>Title</mat-label>
+            <input matInput formControlName="title">
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label style="width: 350px;">Details</mat-label>
+            <textarea matInput formControlName="details"></textarea>
+          </mat-form-field>
+          <button mat-flat-button class="mb-3 ml-5" type="button"  color="warn" (click)="inclusions.removeAt(i)">Remove</button>
+        </div>
+      </div>
+  
+      <div formArrayName="gallery">
+        <button  mat-flat-button class="mb-3" color="primary"type="button" (click)="addGallery()"><i class="fas fa-add"></i>Add Gallery</button>
+        <div *ngFor="let image of gallery.controls; let i = index" [formGroupName]="i">
+          <input type="file" (change)="onFileSelected2($event, i)">
+          <button mat-flat-button class="mb-3" type="button"  color="warn" (click)="removeGalleryImage(i)">Remove Image</button>
+        </div>
+      </div>
+  
+      <button mat-flat-button class="mb-3"  type="submit"  class="w-100" color="primary" [disabled]="!packageForm.valid">Submit</button>
+    </form>
+  </div>
+  

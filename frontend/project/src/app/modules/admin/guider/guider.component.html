@@ -1,0 +1,47 @@
+<div class="container pt-5 pb-3" style="background-color: white;">
+   
+<div class="container">
+    <div class="text-center my-5">
+      <h6 class="text-primary-600 text-uppercase" >Travel Guide</h6>
+      <h1>Meet Our Guide</h1>
+    </div>
+  
+    <ng-container *ngIf="guiders$ | async as guiders">
+        <mat-grid-list cols="3" rowHeight="1:1" gutterSize="16px">
+          <mat-grid-tile *ngFor="let guider of guiders">
+            <mat-card  class="guider-card" style="width: 90%;">
+              <mat-card-content>
+                <mat-card-header>
+                  <div mat-card-avatar class="guider-avatar">
+                    <img style="border-radius: 50%;" [src]="guider.user.profilePicture" alt="{{ guider.user.displayName }}">
+                  </div>
+                  <mat-card-title>{{ guider.user.displayName }}</mat-card-title>
+                  <mat-card-subtitle>{{ guider.user.email }}</mat-card-subtitle>
+                </mat-card-header>
+                <mat-divider></mat-divider>
+                <mat-list>
+                  <mat-list-item>
+                    <mat-icon mat-list-icon>phone</mat-icon>
+                    <span mat-line>{{ guider.user.phone }}</span>
+                  </mat-list-item>
+                  <mat-list-item>
+                    <mat-icon mat-list-icon>email</mat-icon>
+                    <span mat-line>{{  guider.user.email }}</span>
+                  </mat-list-item>
+                  <mat-list-item *ngIf="guider.user.instaUrl">
+                    <mat-icon mat-list-icon>public</mat-icon>
+                    <span mat-line>
+                      <a class="text-primary-600" [href]="guider.user.instaUrl" target="_blank" rel="noopener" style="text-decoration: none;" >Instagram</a>
+                    </span>
+                  </mat-list-item>
+                </mat-list>
+                <div class="d-flex justify-content-center mt-3">
+                    <a [routerLink]="'/guider/' + guider.user.uid + '/details'" class="btn btn-sm bg-primary-500 text-white hover:bg-primary-600 px-3 border-end" style="border-radius: 30px 30px 30px 30px;">Get to know <span> {{guider.user.firstName}}</span></a>
+                  </div>
+              </mat-card-content>
+            </mat-card>
+          </mat-grid-tile>
+        </mat-grid-list>
+      </ng-container>
+  </div>
+</div>

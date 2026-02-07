@@ -1,0 +1,11 @@
+/* your-component.component.css */
+
+/* Define a custom class to style the radio button */
+.custom-radio-button .mat-radio-button .mat-radio-inner-circle {
+    background-color: #4caf50; /* Set the desired color for the inner circle of the radio button */
+  }
+  
+  .custom-radio-button .mat-radio-button.mat-checked .mat-radio-inner-circle {
+    border-color: #4caf50; /* Set the desired color for the border of the checked radio button */
+  }
+  

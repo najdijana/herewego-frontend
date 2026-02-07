@@ -1,0 +1,66 @@
+<div class="container pt-5 pb-3" style="background-color: white;">
+    <div class="text-center mb-3 pb-3">
+      <h6 class="text-primary-600 text-uppercase" style="letter-spacing: 5px;">Transportation</h6>
+      <h1>Explore Taxis and Drivers</h1>
+    </div>
+  
+    <!-- Top section with search, sort, and toggle button -->
+    <div class="d-flex justify-content-between align-items-center" style="margin-bottom: 16px;">
+      <!-- Search and sort fields aligned to the left -->
+      <div class="d-flex">
+        <!-- Search field -->
+        <mat-form-field appearance="outline" style="width: 200px; margin-right: 16px;">
+          <mat-label>Search by name</mat-label>
+          <input
+            matInput
+            type="text"
+            [(ngModel)]="searchQuery"
+            (input)="filterTransportation()"
+          />
+        </mat-form-field>
+  
+        <!-- Sort dropdown -->
+        <mat-form-field appearance="outline" style="width: 200px;">
+          <mat-label>Sort By</mat-label>
+          <mat-select [(ngModel)]="selectedSortOption" (selectionChange)="sortTransportation()">
+            <mat-option *ngFor="let option of sortOptions" [value]="option.value">{{ option.viewValue }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+<div class="row">
+    <div class="col-lg-4 col-md-6 mb-4" *ngFor="let transport of pagedTransportation">
+        <div class="package-item bg-white mb-2">
+            <div class="overflow-hidden">
+                <img class="img-fluid image" [src]="transport.Image" alt="{{ transport.Name }}" style="height: 400px;">
+            </div>
+            <div class="p-4">
+                <div class="d-flex justify-content-between mb-3">
+                    <small><i class="fa fa-user text-primary-600 mr-2"></i> {{ transport.Contact }}</small>
+                    <small><i class="fa fa-dollar-sign text-primary-600 mr-2"></i> {{ transport.Price }}</small>
+                    <small><i class="fa fa-phone text-primary-600 mr-2"></i> {{ transport.Contact }}</small>
+                    <small><i class="fa fa-{{ transport.Public ? 'taxi' : 'car' }} text-primary-600 mr-2"></i> {{ transport.Public ? 'Public' : 'Private' }}</small>
+                </div>
+                <a class="h5 text-decoration-none">{{ transport.Name }}</a>
+               
+                <div class="border-top mt-4 pt-4">
+                    <div class="d-flex justify-content-between">
+                        <a [href]="transport.Link" target="_blank" class="m-0" class="hover:text-primary-600">
+                            <h6><i class="fa fa-info-circle text-primary-600 mr-2"></i> More Info</h6>
+                        </a> </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+  
+
+
+
+<mat-paginator [length]="allTransportation.length"
+[pageSize]="pageSize"
+ 
+(page)="onPageChange($event)"
+aria-label="Select page">
+</mat-paginator>

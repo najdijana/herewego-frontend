@@ -1,0 +1,65 @@
+<!-- <div class="row">
+    <div class="col-lg-4 col-md-6 mb-4" *ngFor="let destination of pagedTopDest">
+        <div class="package-item bg-white mb-2">
+            <div class="overflow-hidden">
+                <img class="img-fluid image" [src]="destination.Image" alt="{{ destination.Name }}" style="height: 400px;">
+            </div>
+            <div class="p-4">
+                <div class="d-flex justify-content-between mb-3">
+                    <small><i class="fa fa-map-marker-alt text-green-600 mr-2"></i> {{ destination.City }}</small>
+                    <small><i class="fa fa-suitcase-rolling text-green-600 mr-2"></i> {{ destination.Activity }}</small>
+                    <small><i class="fa fa-clock text-green-600 mr-2"></i> {{ destination.OpenningHours }}</small>
+                </div>
+                <a class="h5 text-decoration-none">{{ destination.Name }}</a>
+                <small style="float:right"><i class="fa fa-phone text-green-600 mr-2"></i> {{ destination.Phone }}</small>
+
+                <div class="border-top mt-4 pt-4">
+                    <div class="d-flex justify-content-between">
+                        <h6 class="m-0"><i class="fa fa-location-arrow text-green-600 mr-2"></i> {{ destination.Governate }}</h6>
+                        <h5 class="m-0">${{ destination.Price }}</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<div class="container-fluid py-5" style="margin-top: -100px;">
+    <div class="container pt-5 pb-3">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary-500 text-uppercase" style="letter-spacing: 5px;">Suggestions</h6>
+            <h1>Top Destinations of Nabatieh</h1>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4" *ngFor="let des of pagedTopDest ">
+                <div class="package-item bg-white mb-2">
+                    <img class="img-fluid" src="{{des.Image}}" alt="">
+                    <div class="p-4">
+                        <div class="d-flex justify-content-between mb-3">
+                            <small class="m-0"><i class="fa fa-map-marker-alt text-primary-500 mr-2"></i>{{des.City}}</small>
+                            <small class="m-0"><i class="fa fa-calendar-alt text-primary-500 mr-2"></i>{{des.OpenningHours}}</small>
+                        </div>
+                        <a class="h5 text-decoration-none">{{des.Name}}</a>
+                        <div class="border-top mt-4 pt-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="m-0"><i class="fa fa-phone-alt text-primary-500 mr-2"></i>{{des.Phone}}</h6>
+                                <h5 class="m-0">${{des.Price}}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        
+     <!-- <pagination-controls (pageChange)="p = $event" class="pag"></pagination-controls> -->
+
+    </div>
+</div>
+
+<mat-paginator
+ [length]="allTopDest.length" 
+ [pageSize]="pageSize" 
+   
+ (page)="onPageChange($event)" 
+ #paginator>
+</mat-paginator>

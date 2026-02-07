@@ -1,0 +1,39 @@
+<div class="container-xxl py-5">
+    <div class="container">
+      <div class="row g-5">
+        <ng-container *ngIf="aboutUsData$ | async as aboutUsData">
+          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 400px; visibility: visible; animation-delay: 0.1s; animation-name: fadeInUp;">
+            <div class="position-relative h-100">
+              <!-- Display About Image if data exists -->
+              <img class="img-fluid" *ngIf="aboutUsData.length > 0" [src]="aboutUsData[0]?.Image" alt="About Image">
+            </div>
+          </div>
+          
+          <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+            <h6 class="section-title bg-white text-start text-primary-500 pe-3">About Us</h6>
+            <h1 class="mb-4">Welcome to <span class="text-primary-500">HereWeGO</span></h1>
+  
+            <!-- Display AboutUs content if data exists -->
+            <div *ngIf="aboutUsData.length > 0">
+              <h3>Who We Are</h3>
+              <p class="mb-4">{{ aboutUsData[0]?.whoweare }}</p>
+  
+              <h3>Mission</h3>
+              <p class="mb-4">{{ aboutUsData[0]?.Mission }}</p>
+  
+              <!-- Display Services using ngFor if Services array exists -->
+              <div class="row gy-2 gx-4 mb-4" *ngIf="aboutUsData[0]?.Services && aboutUsData[0]?.Services.length > 0">
+                <div class="col-sm-6" *ngFor="let service of aboutUsData[0]?.Services">
+                  <p class="mb-0"><i class="fa fa-arrow-right text-primary-500 me-2"></i>{{ service }}</p>
+                </div>
+              </div>
+              <a [color]="'primary'"
+              mat-flat-button
+              class=" hover:bg-primary-500 py-3 px-5 mt-2 text-white" href="/aboutus">Read More</a>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+  

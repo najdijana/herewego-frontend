@@ -1,0 +1,218 @@
+<div class="container pt-5 pb-3" style="background-color: white;">
+<!--  
+<img src="../../../../assets/img/mald4.jpeg" alt="Banner Image" class=" object-cover absolute inset-0 opacity-50"> 
+-->
+<!-- <img src="../../../../assets/img/mald4.jpeg" alt="Banner Image"  style="height: 300px; margin-bottom: 20px;">  -->
+
+<div class="relative bg-change">
+  <div class="relative bg-change">
+    <img [src]=package?.image alt="Banner Image" style="height: 500px; margin-bottom: 20px;">
+    <button mat-flat-button color="primary" (click)="booking()" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white px-4 py-2 shadow-xl hover:bg-primary-700 z-10">Book Now</button>
+  </div>
+</div>
+
+<!-- Navigation with Banner and Details -->
+<nav class="bg-white p-4 shadow relative">
+  
+  <!-- Content Overlaying the Banner -->
+  <div class="container mx-auto flex justify-between items-center relative z-10">
+    <!-- Navigation Content -->
+    <div class="flex items-center space-x-4 ">
+      <div class="text-lg font-bold text-primary-800">{{package?.place}}</div>
+    </div>
+    <!-- <div class="flex items-center space-x-4 ">
+      <div class="text-lg font-bold">{{package?.packageName}}</div>
+    </div> -->
+    <div class="flex items-center space-x-4">
+      <ng-container *ngFor="let star of [1, 2, 3, 4, 5]; let j = index">
+        <span class="material-icons text-primary-800">
+          {{ j < package.review ? 'star' : (j < package.review + 0.5 ? 'star_half' : 'star_outline') }}
+        </span>
+      </ng-container>
+    </div>
+
+    <div class="flex items-center space-x-4 ">
+      <div class="text-lg font-bold text-primary-800">{{package?.persons}} Persons</div>
+    </div>
+    <div class="flex items-center space-x-4 ">
+      <div class="text-lg font-bold text-primary-800">{{package?.budget}}$</div>
+    </div>
+    <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-1 text-lg font-bold text-primary-800">
+        <mat-icon class="mr-1">date_range</mat-icon> 
+        <span>{{package?.startDate | date:'MMM d, y'}}</span> <!-- Format the date as desired -->
+      </div>
+    </div>
+    
+  </div>
+</nav>
+
+<div class="container mx-auto" style="margin-top: 30px;"> 
+  <!-- Title Section -->
+  <h1 class="text-3xl font-bold text-primary-950">{{package?.packageName}}</h1>
+
+  <!-- Photo Gallery -->
+  <div class="container mx-auto p-6 mt-6 ">
+
+    <h2 class="text-xl font-bold mb-6 text-primary-950">Image Gallery</h2>
+ 
+    <mat-grid-list cols="4" rowHeight="2:1" class="mx-auto" style="max-width: 1000px;">
+      <mat-grid-tile *ngFor="let image of package?.gallery" colspan="1" rowspan="1">
+        <img [src]="image" alt="Gallery Image" class="object-cover w-full h-full" style="height: 150px;">
+      </mat-grid-tile>
+    </mat-grid-list>
+  </div>
+
+ 
+<div class="container mx-auto">
+  <h2 class="text-xl font-bold text-primary-950">Trip Description</h2>
+  <p>{{package?.description}}</p>
+
+</div>
+<div class="container mx-auto mt-10">
+  <h2 class="text-xl font-bold text-primary-950">Trip Plan</h2>
+  <mat-vertical-stepper >
+    <ng-container *ngFor="let plan of package?.plan; let i = index">
+      <mat-step [label]="'Day ' + (i + 1) + ': ' + plan.title">
+        <ul class="list-disc pl-6">
+          <li *ngFor="let todo of plan.todo">{{ todo.description }}</li>
+        </ul>
+        <button mat-button *ngIf="i > 0" matStepperPrevious class="bg-primary-500 text-white hover:bg-primary-600 px-4 py-2 rounded transition duration-300 mr-2" style="margin-right: 10px;">Back</button>
+        <button mat-button *ngIf="i < package?.plan?.length - 1" matStepperNext class="bg-primary-500 text-white hover:bg-primary-600 px-4 py-2 rounded transition duration-300">Next</button>
+      </mat-step>
+    </ng-container>
+  </mat-vertical-stepper>
+</div>
+
+  <!-- Inclusion & Exclusion -->
+ <!-- Inclusions & Exclusions Section with Cards -->
+<div class="container mx-auto p-6 mt-6" style="margin-bottom: 50px;">
+
+    <h2 class="text-xl font-bold text-primary-950">Inclusions</h2>
+  <!-- Inclusion Card -->
+  <mat-card class="rounded overflow-hidden shadow-lg" style="margin-bottom: 25px;">
+    <mat-card-header>
+      <!-- <mat-card-title class="text-xl font-bold">Inclusions</mat-card-title> -->
+    </mat-card-header>
+    <mat-card-content>
+      <ul class="pl-5 space-y-2">
+        <li *ngFor="let inclusion of package?.inclusions">
+          <div class="flex items-center">
+          <mat-icon [svgIcon]="'heroicons_solid:check-circle'" class="mr-2 text-primary-500"></mat-icon>
+          <span class="font-bold">{{ inclusion?.title }}</span>: {{ inclusion?.details }}
+          </div>
+        </li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Exclusion Card -->
+  
+  <h2 class="text-xl font-bold text-primary-950">Exclusions</h2>
+  <mat-card class="rounded overflow-hidden shadow-lg ">
+    <mat-card-header>
+      <!-- Header can be added here if needed -->
+    </mat-card-header>
+    <mat-card-content>
+      <ul class="pl-5 space-y-2">
+        <li *ngFor="let inclusion of package?.exclusions">
+          <div class="flex items-center">
+            <mat-icon [svgIcon]="'heroicons_solid:exclamation-circle'" class="mr-2 text-red-500"></mat-icon>
+            <span class="font-bold">{{ inclusion?.title }}</span>: {{ inclusion?.details }}
+          </div>
+        </li>
+      </ul>
+    </mat-card-content>
+</mat-card>
+</div>
+
+  
+
+  <!-- FAQ Section with Material Accordion -->
+<div class="container mx-auto p-6 mt-6" style="margin-bottom: 80px;">
+  <h2 class="text-xl font-bold text-primary-950">FAQ</h2>
+  <mat-accordion multi="true"  >
+    <mat-expansion-panel class="bg-primary-400">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <strong>Q1. There are many variations of passages?</strong>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+    </mat-expansion-panel>
+    <mat-expansion-panel class="bg-primary-400">
+      <mat-expansion-panel-header>
+        <mat-panel-title>
+          <strong>Q2. Majority have suffered alteration of some form?</strong>
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <p>Contrary to popular belief, Lorem Ipsum is not simply random text.</p>
+    </mat-expansion-panel>
+  </mat-accordion>
+</div>
+
+ <!-- Reviews section here -->
+ <div class="container mx-auto p-8 mt-6 bg-white rounded-lg shadow-lg"  *ngFor="let review of reviews; let i = index">
+  <!-- Review 1 -->
+  <div class="mb-6">
+      <div class="flex items-center mb-2">
+        <img [src]="review?.user?.profilePicture ??'assets/img/avatar.jpg'" alt="Profile Image" class="w-20 h-20 rounded-full mr-2">
+          <div class="flex-1">
+              <p class="font-bold text-lg text-gray-800 mt-2">{{review?.user?.displayName}}</p>
+          </div>
+          <!-- <div class="flex items-center space-x-1 ">
+            <span class="material-icons text-yellow-500">star</span>
+            <span class="material-icons text-yellow-500">star</span>
+            <span class="material-icons text-yellow-500">star</span>
+            <span class="material-icons text-yellow-500">star</span>
+            <span class="material-icons text-yellow-500">star_half</span>
+            <span class="text-gray-600 text-sm">(77 likes)</span>
+          </div> -->
+          
+          <div class="rating flex items-center space-x-1">
+            <ng-container *ngFor="let star of [1, 2, 3, 4, 5]; let j = index">
+              <span class="material-icons text-yellow-500">{{ j < review.rate ? 'star' : (j < review.rate + 0.5 ? 'star_half' : 'star_outline') }}</span>
+            </ng-container>
+            <!-- <span class="text-gray-600 text-sm">({{review.likes}} likes)</span> -->
+          </div>
+      </div>
+      <p class="text-gray-700">
+        {{review?.review}}
+      </p>
+  </div>
+  <!-- Review 2 -->
+  <!-- <div>
+    <div class="flex items-center mb-2">
+        <img src="assets/img/avatar.jpg" alt="Profile Image" class="w-20 h-20 rounded-full mr-2">
+        <div class="flex-1">
+            <p class="font-bold text-lg text-gray-800  mt-2">Bryan Meyer</p>
+        </div>
+        <div class="flex items-center space-x-1 ">
+          <span class="material-icons text-yellow-500">star</span>
+          <span class="material-icons text-yellow-500">star</span>
+          <span class="material-icons text-yellow-500">star</span>
+          <span class="material-icons text-yellow-500">star</span>
+          <span class="material-icons text-yellow-500">star_half</span>
+          <span class="text-gray-600 text-sm">(77 likes)</span>
+        </div>
+    </div>
+    <p class="text-gray-700">
+        Overall, Batroun is a fantastic destination for a relaxing and culturally rich vacation. The combination of history, natural beauty, and welcoming locals made this trip an unforgettable experience. I can't wait to return to Batroun in the future.
+    </p>
+</div> -->
+
+<!-- Add Review Button -->
+<!-- <div class="flex justify-end mt-6">
+  <button (click)="addReview()" class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded">Add A Review</button>
+</div>-->
+</div> 
+
+
+
+
+  <!-- Location with Map -->
+  <div class="my-6 flex justify-around">
+   <!-- MAPS -->
+  </div>
+</div>
+</div>

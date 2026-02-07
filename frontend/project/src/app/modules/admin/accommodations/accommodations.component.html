@@ -1,0 +1,109 @@
+<div class="container pt-5 pb-3" style="background-color: white;">
+    <div class="text-center mb-3 pb-3">
+      <h6 class="text-primary-600 text-uppercase" style="letter-spacing: 5px;">Accommodations</h6>
+      <h1>Guesthouses</h1>
+    </div>
+  
+    <!-- Top section with search, sort, and toggle button -->
+    <div class="d-flex justify-content-between align-items-center" style="margin-bottom: 16px;">
+      <!-- Search and sort fields aligned to the left -->
+      <div class="d-flex">
+        <!-- Search field -->
+        <mat-form-field appearance="outline" style="width: 200px; margin-right: 16px;">
+          <mat-label>Search by guesthouse name</mat-label>
+          <input matInput type="text" [(ngModel)]="searchQuery" (input)="filterAccommodations()" />
+        </mat-form-field>
+  
+        <!-- Sort dropdown -->
+        <mat-form-field appearance="outline" style="width: 200px;">
+          <mat-label>Sort By</mat-label>
+          <mat-select [(ngModel)]="selectedSortOption" (selectionChange)="sortAccommodations()">
+            <mat-option *ngFor="let option of sortOptions" [value]="option.value">{{ option.viewValue }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <!-- Toggle button on the far right -->
+      <button mat-button (click)="sidenav.toggle()" aria-label="Toggle sidenav">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  
+    <!-- Sidenav container with push mode -->
+    <mat-sidenav-container autosize style="overflow-x: hidden; min-height: 500px;">
+      <!-- Sidenav with push mode -->
+      <mat-sidenav #sidenav mode="side" position="start" style="width: 300px;">
+        <!-- Content within the sidenav -->
+        <div style="padding: 16px;">
+          <!-- Form fields within the sidenav -->
+          <mat-form-field appearance="outline" style="width: 100%;">
+            <mat-label>Min Price</mat-label>
+            <input matInput type="number" [(ngModel)]="minPrice" (ngModelChange)="filterAccommodations()" placeholder="Enter minimum price" min="0" />
+          </mat-form-field>
+  
+          <mat-form-field appearance="outline" style="width: 100%;">
+            <mat-label>Max Price</mat-label>
+            <input matInput type="number" [(ngModel)]="maxPrice" (ngModelChange)="filterAccommodations()" placeholder="Enter maximum price" />
+          </mat-form-field>
+  
+          <mat-form-field appearance="outline" style="width: 100%;">
+            <mat-label>City</mat-label>
+            <input matInput type="text" [(ngModel)]="cityFilter" (input)="filterAccommodations()" placeholder="Enter city" />
+          </mat-form-field>
+  
+          <!-- Number of guests -->
+          <mat-form-field appearance="outline" style="width: 100%;">
+            <mat-label>Number of guests</mat-label>
+            <input matInput type="number" [(ngModel)]="guestsFilter" (input)="filterAccommodations()" placeholder="Enter number of guests" min="1" />
+          </mat-form-field>
+  
+          <div class="mat-form-field-appearance-outline">
+            <label class="mat-form-field-label" for="petsToggle">Pets Allowed</label>
+            <mat-slide-toggle [(ngModel)]="petsFilter" (change)="filterAccommodations()"  [color]="'primary'"></mat-slide-toggle>
+        </div>
+          
+        </div>
+      </mat-sidenav>
+  
+      <!-- Main content area -->
+      <mat-sidenav-content style="background-color: white; overflow-x: hidden; z-index: 3; min-height: 900px;">
+        <div class="row">
+          <!-- Loop through accommodations and display information -->
+          <div class="col-lg-4 col-md-6 mb-4" *ngFor="let accommodation of pagedAccommodations">
+            <!-- Accommodation item with details -->
+            <div class="accommodation-item bg-white mb-2">
+              <!-- Image and accommodation details -->
+              <div class="overflow-hidden">
+                <img class="img-fluid image" [src]="accommodation.Image" alt="" style="height: 350px;">
+              </div>
+              <div class="p-4">
+                <div class="d-flex justify-content-between mb-3">
+                  <!-- Accommodation information -->
+                  <small class="m-0"><i class="fa fa-map-marker-alt text-primary-600 mr-2"></i>{{ accommodation.City }}, {{ accommodation.District }}</small>
+                  <small class="m-0">{{ accommodation.Nb_bedrooms }} <i class="fa fa-bed text-primary-600 mr-2"></i></small>
+                  <small class="m-0">{{ accommodation.Nb_guests }} <i class="fa fa-user text-primary-600 mr-2"></i> </small>
+                </div>
+  
+                <!-- Accommodation name with click event -->
+                <a [href]="accommodation.Link" target="_blank" class="h5 text-decoration-none hover:text-primary-600">{{ accommodation.Name }}</a>
+  
+                <div class="amenities-icons">
+                  <!-- Display an icon only if the amenity is available -->
+                  <ng-container *ngIf="accommodation.Pets">
+                    <i class="fa fa-paw text-primary-600 mr-3" title="Pets allowed"></i>
+                  </ng-container>
+                  <ng-container *ngIf="accommodation.Wifi">
+                    <i class="fa fa-wifi text-primary-600 mr-3" title="WiFi available"></i>
+                  </ng-container>
+                  <ng-container *ngIf="accommodation.Parking">
+                    <i class="fa fa-car text-primary-600" title="Parking available"></i>
+                  </ng-container>
+                </div>
+  
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>
+  

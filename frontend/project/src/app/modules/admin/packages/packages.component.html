@@ -1,0 +1,166 @@
+<div class="container pt-5 pb-3" style="background-color: white;">
+  <div class="text-center mb-3 pb-3">
+    <h6 class="text-primary-600 text-uppercase" style="letter-spacing: 5px;">Packages</h6>
+    <h1>Perfect Tour Packages</h1>
+  </div>
+
+  <!-- Top section with search, sort, and toggle button -->
+  <div class="d-flex justify-content-between align-items-center" style="margin-bottom: 16px;">
+    <!-- Search and sort fields aligned to the left -->
+    <div class="d-flex">
+
+      <!-- Search field -->
+      <mat-form-field appearance="outline" style="width: 200px; margin-right: 16px;">
+        <mat-label>Search by package name</mat-label>
+        <input
+          matInput
+          type="text"
+          [(ngModel)]="searchQuery"
+          (input)="filterPackages()"
+        />
+      </mat-form-field>
+
+      <!-- Sort dropdown -->
+      <mat-form-field appearance="outline" style="width: 200px;">
+        <mat-label>Sort By</mat-label>
+        <mat-select [(ngModel)]="selectedSortOption" (selectionChange)="sortPackages()">
+          <mat-option *ngFor="let option of sortOptions" [value]="option.value">{{ option.viewValue }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="d-flex">
+  <!-- Toggle button on the far right -->
+  <button mat-button (click)="sidenav.toggle()">
+    <i class="fas fa-bars"></i> Filter <!-- Icon for the toggle button -->
+  </button>
+
+  <!-- Toggle button on the far right -->
+  <ng-container *ngIf="this.user?.role=='GUIDER'|| this.user?.role=='ADMIN' ">
+    <button mat-flat-button color="primary" routerLink="/add-packages">
+      <i class="fas fa-add"></i> Add Package <!-- Icon for the toggle button -->
+    </button>
+  </ng-container>
+
+    </div>
+
+  
+  </div>
+
+  <!-- Sidenav container with push mode -->
+  <mat-sidenav-container autosize style="overflow-x: hidden; min-height: 500px;">
+    <!-- Sidenav with push mode -->
+    <mat-sidenav
+      #sidenav
+      mode="side" 
+      position="start"
+      style="width: 300px;"
+    >
+      <!-- Content within the sidenav -->
+      <div style="padding: 16px;">
+        <!-- Form fields within the sidenav -->
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Min Price</mat-label>
+          <input
+            matInput
+            type="number"
+            [(ngModel)]="minPrice"
+            (ngModelChange)="filterPackages()"
+            placeholder="Enter minimum price"
+            min="0"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Max Price</mat-label>
+          <input
+            matInput
+            type="number"
+            [(ngModel)]="maxPrice"
+            (ngModelChange)="filterPackages()"
+            placeholder="Enter maximum price"
+          
+            
+          />
+        </mat-form-field>
+
+        <!-- Number of days -->
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Number of days</mat-label>
+          <input
+            matInput 
+            type="number" 
+            [(ngModel)]="daysFilter"
+            (input)="filterPackages()"
+            placeholder="Enter number of days"
+            min="0"
+          />
+        </mat-form-field>
+
+        <!-- Number of persons -->
+        <mat-form-field appearance="outline" style="width: 100%;">
+          <mat-label>Number of persons</mat-label>
+          <input
+            matInput
+            type="number"
+            [(ngModel)]="personsFilter"
+            (input)="filterPackages()"
+            placeholder="Enter number of persons"
+            min="0"
+          />
+        </mat-form-field>
+      </div>
+    </mat-sidenav>
+
+    <!-- Main content area -->
+    <mat-sidenav-content style="background-color: white; overflow-x: hidden; z-index: 3; min-height: 900px;">
+      <!-- Displayed when the sidenav is closed -->
+      <div class="row">
+        <!-- Loop through packages and display information -->
+        <div class="col-lg-4 col-md-6 mb-4" *ngFor="let package of pagedPackages">
+          <!-- Package item with details -->
+          <div class="package-item bg-white mb-2">
+            <!-- Image and package details -->
+            <div class="overflow-hidden">
+              <img class="img-fluid image" [src]="package.image" alt="">
+            </div>
+            <div class="p-4">
+              <div class="d-flex justify-content-between mb-3">
+                <!-- Package information -->
+                <small class="m-0"><i class="fa fa-map-marker-alt text-primary-600 mr-2"></i>{{ package.place }}</small>
+                <small class="m-0"><i class="fa fa-calendar-alt text-primary-600 mr-2"></i>{{ package.days }} days</small>
+                <small class="m-0"><i class="fa fa-user text-primary-600 mr-2"></i>{{ package.persons }} Person</small>
+              </div>
+    
+              <!-- Package name with click event -->
+              <a (click)="(package.packageName)" class=" hover:text-primary-600 h5 text-decoration-none">{{ package.packageName }}</a>
+  
+              <!-- Rating and budget -->
+              <div class="border-top mt-4 pt-4">
+                <div class="d-flex justify-content-between">
+                  <h6 class="m-0"><i class="fa fa-star text-primary-600 mr-2"></i>{{ package.review }} <small>({{ package.nbreviews }})</small></h6>
+                  <h5 class="m-0">${{ package.budget }}</h5>
+                </div>
+              </div>
+    
+              <!-- "Read More" and "Book Now" buttons -->
+              <div class="d-flex justify-content-center mt-3">
+                <a [routerLink]="'/packages/' + package?.id + '/details'" class="btn btn-sm bg-primary-500 text-white hover:bg-primary-600 px-3 border-end" style="border-radius: 30px 0 0 30px;">Read More</a>
+                <a (click)="booking()" class="btn btn-sm bg-primary-500 text-white hover:bg-primary-600 px-3" style="border-radius: 0 30px 30px 0;">Book Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paginator -->
+      <mat-paginator [length]="(packages | async)?.length"
+                    [pageSize]="pageSize"
+                    [pageSizeOptions]="[pageSize]"
+                    (page)="onPageChange($event)"
+                    aria-label="Select page"
+                    #paginator>
+    </mat-paginator>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
